@@ -2,6 +2,9 @@
 
 Biblioteca personal de videojuegos para la Unidad 3 de Integración de aplicaciones y bases de datos.
 
+- [Aplicación publicada en Vercel](https://gamevault-suzui235.vercel.app/)
+- [Estado de la API en Render](https://gamevault-api-4o4n.onrender.com/api/health)
+
 ## Desarrollo local
 
 Con Node.js 24 y pnpm, instala las dependencias desde la raíz.
@@ -22,7 +25,7 @@ Inicia el frontend en otra terminal.
 pnpm --filter gamevault-client dev --strictPort
 ```
 
-Abre http://localhost:5173. La pantalla inicial muestra «API conectada» si Express responde correctamente en http://localhost:3000/api/health.
+Abre http://localhost:5173 y pulsa **Entrar a GameVault**. Si las consultas a Supabase responden, el menú muestra **Supabase conectado**. Para comprobar Express por separado, abre http://localhost:3000/api/health o cambia el puerto en la URL si configuraste otro.
 
 Los valores locales funcionan sin archivos `.env`. Si cambias `PORT` en `server/.env`, ajusta `VITE_API_URL` en `client/.env` y reinicia Vite. La ruta de salud comprueba el servicio HTTP.
 
@@ -60,3 +63,5 @@ Al crear, editar, cambiar el estado o eliminar un juego, Express guarda una entr
 Configura `NODE_ENV=production`, `CLIENT_URL` con el origen HTTPS del frontend y `GAMEVAULT_ACCESS_KEY` con una clave aleatoria de al menos 32 caracteres en el backend. La API exige esa clave para consultar o modificar la biblioteca y deja pública solo la ruta de salud. La pantalla de entrada permite escribir la clave y conservarla durante la sesión de la pestaña. Comparte la clave con quien deba probar el proyecto por un canal privado.
 
 Configura `VITE_API_URL` con la URL HTTPS de Express para compilar el frontend desplegado. Las credenciales de Supabase y Atlas y la clave de acceso se configuran en el backend.
+
+En el despliegue de GameVault, Vercel compila el directorio `client` como aplicación Vite. Render instala desde la raíz con `npx --yes pnpm@11.25.0 --filter gamevault-server... install --frozen-lockfile` e inicia Express con `node server/src/app.js`. En Atlas, la lista de acceso incluye los rangos de salida del servicio de Render.
